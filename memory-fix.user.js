@@ -11,7 +11,7 @@
 
 (function () {
     'use strict';
-    const MAX_TURNS = 10, MAX_MEM = 1000;
+    const MAX_TURNS = 10, MAX_MEM = 2500;
     const topWin = (() => { try { return window.top.document ? window.top : window; } catch { return window; } })();
     const MEM_KEY = 'mno_mem_' + topWin.location.pathname;
     const HASH_KEY = 'mno_hash_' + topWin.location.pathname;
