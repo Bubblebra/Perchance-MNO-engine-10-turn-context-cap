@@ -16,5 +16,5 @@ This lightweight userscript trims raw chat history older than 10 turns from the 
 * **Android:** Chrome on Android does not support extensions. Download [Firefox for Android](https://google.com), tap **⋮ (Menu) → Extensions**, and install **Tampermonkey**.
 
 #### Step 2: Install the Script
-* **1-Click Install:** If you created `mno-context-cap.user.js` in this repo, click its **Raw** link here: `[👉 Install Userscript](YOUR_RAW_USER_JS_LINK)`
+* **1-Click Install:** If you created `mno-context-cap.user.js` in this repo, click its **Raw** link here: `[👉 Install Userscript](https://raw.githubusercontent.com/Bubblebra/Perchance-MNO-engine-10-turn-context-cap/refs/heads/main/mno-context-cap.user.js)`
 * **Manual Install:** Open Tampermonkey → **Create a new script** (`+`), paste the code below, and press **Save**.
