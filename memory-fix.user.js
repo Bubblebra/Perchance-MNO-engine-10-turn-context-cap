@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Perchance MNO - Standalone Capped Memory (Visible Mobile UI)
 // @namespace    http://tampermonkey.net
-// @version      1.2
-// @description  Summarizes dropped turns past 10 into a 1000-char capped memory log with a mobile-safe UI.
+// @version      1.3
+// @description  Summarizes dropped turns past 10 into a 2500-char capped memory log with a mobile-safe UI.
 // @match        *://perchance.org/*
 // @match        *://*.perchance.org/*
 // @run-at       document-start
@@ -97,13 +97,15 @@
         try {
             const p = JSON.parse(str);
             if (p._memJob) { delete p._memJob; return JSON.stringify(p); }
+            if (typeof p.startWith === 'string' && p.startWith.trim().startsWith('{')) return str;
+
             endpoint = typeof url === 'string' ? url : (url?.url || endpoint);
             if (hdrs) headers = hdrs;
             template = JSON.parse(str); template._memJob = true;
 
             const k = p.prompt ? 'prompt' : (p.instruction ? 'instruction' : null);
             if (!k || typeof p[k] !== 'string') return str;
-            const parts = p[k].split(/(?=\[Logic Check:)/g);
+            const parts = p[k].split(/(?=\[Logic Check:\s*Persona\s*T\d)/g);
             if (parts.length > MAX_TURNS + 1) setTimeout(() => summarize(parts[1]), 4000);
             if (getMem()) { p[k] = parts[0] + `\n\n[STORY MEMORY]\n${getMem()}\n\n` + parts.slice(1).join(''); return JSON.stringify(p); }
             return str;
